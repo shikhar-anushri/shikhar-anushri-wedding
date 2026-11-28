@@ -162,6 +162,7 @@ footer{padding:4rem 1.5rem;text-align:center;background:var(--bg-2);}
 .footer-hashtag{font-family:var(--body);font-size:.85rem;color:var(--gold-deep);margin-top:1rem;letter-spacing:.05em;}
 .footer-credit{font-family:var(--body);font-size:.7rem;color:var(--t3);margin-top:2rem;opacity:.5;}
 
+
 /* ═══ RESPONSIVE ═══ */
 @media(max-width:768px){
   .venue-grid{grid-template-columns:1fr;}
@@ -177,6 +178,11 @@ footer{padding:4rem 1.5rem;text-align:center;background:var(--bg-2);}
 </style>
 </head>
 <body>
+
+<!-- ═══ BACKGROUND MUSIC ═══ -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="ranjha-flute.mp3" type="audio/mpeg">
+</audio>
 
 <!-- ═══ FALLING PETALS ═══ -->
 <canvas id="petals"></canvas>
@@ -406,11 +412,16 @@ footer{padding:4rem 1.5rem;text-align:center;background:var(--bg-2);}
 </footer>
 
 <script>
+/* ═══ MUSIC ═══ */
+const bgMusic=document.getElementById('bgMusic');
+bgMusic.volume=0.4;
+
 /* ═══ CURTAIN OPEN ═══ */
 function openCurtain(){
   const c=document.getElementById('curtain');
   c.classList.add('opening');
   document.body.style.overflow='';
+  bgMusic.play().catch(()=>{});
   setTimeout(()=>{c.classList.add('gone');startReveal();},1000);
 }
 document.body.style.overflow='hidden';
