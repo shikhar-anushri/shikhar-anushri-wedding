@@ -86,11 +86,6 @@ main,section,footer,header,#curtain,#petals{position:relative;z-index:2;}
   border:2.5px solid var(--gold-3);
   box-shadow:0 44px 110px rgba(12,1,6,.5);z-index:10;
   transition:opacity .6s ease,transform .6s ease;}
-/* Transparent background image */
-.invite-card .card-bg{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit;pointer-events:none;}
-.invite-card .card-bg::before{content:'';position:absolute;inset:0;
-  background:url('bg-img.jpeg') center center/cover no-repeat;
-  opacity:.15;}
 .invite-card .card-body{position:relative;z-index:1;padding-top:2rem;}
 /* Inner gold border */
 .invite-card::before{content:'';position:absolute;
@@ -229,7 +224,6 @@ footer{padding:4rem 1.5rem;text-align:center;background:var(--bg-2);}
   <div class="curtain-panels"><div class="cp l"></div><div class="cp r"></div></div>
   <canvas id="curtainfx"></canvas>
   <div class="invite-card">
-    <div class="card-bg"></div>
     <div class="card-body">
       <div class="ganesh-medallion">
         <svg viewBox="0 0 200 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
