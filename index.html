@@ -150,8 +150,9 @@ main,section,footer,header,#curtain,#petals{position:relative;z-index:2;}
 .family-name{font-family:var(--display);font-size:1.2rem;color:var(--m-black);font-weight:600;}
 
 /* ═══ CELEBRATIONS ═══ */
-#celebrations{padding:2rem 1.5rem 5rem;background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);}
-.day-block{max-width:720px;margin:0 auto 4rem;}
+#celebrations{padding:2rem 1.5rem 1.2rem;background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);}
+.day-block{max-width:720px;margin:0 auto 2.2rem;}
+.day-block:last-child{margin-bottom:0;}
 .day-label{display:inline-block;font-family:var(--display);font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold-deep);background:var(--gold-pale);padding:.25rem .9rem;border-radius:20px;margin-bottom:.6rem;}
 .day-date{font-family:var(--display);font-size:clamp(1.5rem,4vw,2.2rem);font-style:italic;color:var(--m-black);margin-bottom:.5rem;}
 .day-highlights{font-family:var(--display);font-size:.88rem;color:var(--t3);font-style:italic;margin-bottom:2rem;}
@@ -164,7 +165,7 @@ main,section,footer,header,#curtain,#petals{position:relative;z-index:2;}
 .event-special{font-family:var(--script);font-size:1.1rem;color:var(--maroon);margin-top:.3rem;}
 
 /* ═══ VENUE ═══ */
-#venue{padding:5rem 1.5rem;}
+#venue{padding:1.6rem 1.5rem 4rem;}
 .venue-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(36,5,9,.06);border:1px solid rgba(109,21,40,.08);}
 .venue-map{min-height:360px;}
 .venue-map iframe{width:100%;height:100%;min-height:360px;border:0;}
@@ -233,6 +234,10 @@ footer{padding:2rem 1.5rem;text-align:center;background:var(--m-black);}
   .venue-map iframe{min-height:260px;}
   .event-card{flex-direction:column;gap:.8rem;}
   .family-grid{grid-template-columns:1fr 1fr;}
+  .venue-addr{margin-right:0;}
+  .addr-street{display:block;}
+  .addr-sep{display:none;}
+  .addr-pin{display:block;}
 }
 @media(max-width:480px){
   .family-grid{grid-template-columns:1fr;}
@@ -250,7 +255,7 @@ footer{padding:2rem 1.5rem;text-align:center;background:var(--m-black);}
 
 <!-- ═══ BACKGROUND MUSIC ═══ -->
 <audio id="bgMusic" loop preload="auto">
-  <source src="bg_music.mp3" type="audio/mpeg">
+  <source src="bg_music.m4a" type="audio/mp4">
 </audio>
 
 <!-- ═══ FALLING PETALS ═══ -->
@@ -425,11 +430,10 @@ footer{padding:2rem 1.5rem;text-align:center;background:var(--m-black);}
         <div class="venue-label">The Venue</div>
         <h3 class="venue-name">Hotel Vijan Mahal</h3>
         <p class="venue-addr">
-          114/2 &amp; 107, Mandla – Jabalpur Road,Tilhari
-          Madhya Pradesh — 482020
+          <span class="addr-street">114/2 &amp; 107, Mandla – Jabalpur Road, Tilhari, Madhya Pradesh</span><span class="addr-sep"> — </span><span class="addr-pin">482020</span>
         </p>
         <a href="https://www.google.com/maps/search/Hotel+Vijan+Mahal+Jabalpur+Tilhari" target="_blank" class="map-btn">
-          📍 Open in Google Maps
+          📍 Open in Maps
         </a>
       </div>
     </div>
