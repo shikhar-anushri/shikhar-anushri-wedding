@@ -211,6 +211,7 @@ footer{padding:2rem 1.5rem;text-align:center;background:var(--m-black);}
 }
 .bless-btn:hover{background:var(--maroon);transform:scale(1.05);box-shadow:0 6px 28px rgba(36,5,9,.5);}
 .bless-btn:active{transform:scale(.96);}
+.bless-btn:disabled{cursor:default;transform:none;}
 .bless-btn .bless-icon{font-size:1.1rem;}
 #flower-shower{position:fixed;inset:0;z-index:1999;pointer-events:none;overflow:hidden;}
 .shower-petal{
@@ -476,8 +477,15 @@ document.addEventListener('visibilitychange',()=>{
 /* ═══ SHOWER BLESSINGS ═══ */
 function showerBlessings(){
   const container=document.getElementById('flower-shower');
+  const btn=document.querySelector('.bless-btn');
+  const maxOnScreen=60;
+  const existing=container.querySelectorAll('.shower-petal').length;
+  if(btn.disabled||existing>=maxOnScreen) return;
+  btn.disabled=true;
+  btn.style.opacity='.6';
+  setTimeout(()=>{btn.disabled=false;btn.style.opacity='';},2200);
   const flowers=['🌸','🌺','🌼','💐','🪷','🌹','✨','🌷'];
-  const count=50;
+  const count=Math.min(50,maxOnScreen-existing);
   for(let i=0;i<count;i++){
     const petal=document.createElement('span');
     petal.className='shower-petal';
